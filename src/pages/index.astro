@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeBio from '../components/HomeBio.astro';
 
 const title = 'Becoming';
 const description = 'kaizer1v\'s site';
@@ -12,20 +13,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <BaseLayout title={title} description={description} permalink={permalink}>
   <div class="home-container">
-    <div class="home-bio">
-      <h1>Hi, I am Vivek 👋</h1>
-      <p>Creative Technologist & Interaction Designer</p>
-      <p>I am a maker at heart, I like to make things. I work with information, data and graphics and interaction to often communicate for clarity, play or making it usable.</p>
-      <p>Work</p>
-      <ul>
-        <li><span>2020 - present, </span>Senior UX Designer at <a href="https://www.sap.com/india/index.html">SAP</a></li>
-        <li><span>2021 - 2022</span>Volunteering and leading <a href="https://www.datakind.org/2021/11/23/reintroducing-datakind-bengaluru/">DataKind</a> & <a href="https://github.com/DataKind-BLR/covid19bharat_scrapers">covid19bharat.org</a></li>
-        <li><span>2016 - 2018</span>Data analysis, visualisation & story telling at <a href="https://gramener.com/">Gramener</a></li>
-        <li><span>2014 - 2016</span>B2B data products UX at <a href="https://www.informatica.com/in/">Informatica</a></li>
-        <li><span>2012 - 2014</span>UI prototyping at <a href="https://www.veritas.com/">Symantec</a></li>
-      </ul>
-      <p>You can know more about work history on <a target="_blank" href="https://linkedin.com/in/vivek-shrinivasan">linkedin</a> or download my <a target="_blank" href="/assets/Resume - Vivek Shrinivasan (Brief Version).pdf">resume</a></p>
-    </div>
+    <HomeBio />
   </div>
 </BaseLayout>
 
@@ -40,7 +28,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <style>
   a { text-decoration: underline; }
   .home-container {
-    font-family: var(--font-family-mono);
+    font-family: var(--font-family-main);
     align-items: center;
     display: flex;
     flex: 1;
@@ -49,67 +37,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     min-height: 400px;
   }
 
-  .home-bio {
-    flex: 1;
-    padding: 0 1em;
-  }
-    .home-bio ul { list-style-type: none; margin-left: 0rem; }
-    .home-bio li { font-size: 1.2em; margin: 0.5em 0; }
-    .home-bio span { color: #707070; padding: 0 0.3rem; font-size: 1rem; }
-
-    .home-bio h1 {
-      font-weight: 700;
-      margin-bottom: 0.5em;
-      line-height: 1.3;
-    }
-
-    .home-bio p {
-      font-size: 1.4em;
-    }
-
-  /* ----- */
-
-  .hero-image-container {
-    margin: 0 1em;
-    text-align: left;
-  }
-
-  .hero-image-container picture {
-    display: block;
-    min-height: 250px;
-  }
-
-  .caption {
-    font-size: .8em;
-    font-style: italic;
-    text-align: left;
-  }
-
-  .hero-image {
-    width: 100%;
-    max-width: 550px;
-    margin-bottom: 1em;
-  }
-
-  @media (max-width: 1200px) {
-    p {
-      font-size: 1.2em;
-    }
-
-    .hero-image {
-      max-width: 400px;
-    }
-  }
-
   @media (max-width: 800px) {
     .home-container {
       flex-direction: column;
-    }
-
-    .home-bio {
-      flex: 0;
-      padding-bottom: 2em;
-      text-align: left;
     }
   }
 </style>
