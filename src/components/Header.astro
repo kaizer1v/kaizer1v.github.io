@@ -19,6 +19,16 @@ const { current = '' } = Astro.props;
     width: 100%;
   }
 
+  header > a {
+    box-shadow: none;
+    transition: none;
+  }
+
+  header > a:hover {
+    box-shadow: none;
+    color: inherit;
+  }
+
   img.logo {
     display: block;
     width: 75px;
