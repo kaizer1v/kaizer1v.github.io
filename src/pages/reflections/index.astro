@@ -48,4 +48,16 @@ allPosts = allPosts.sort((a, b) => new Date(b.frontmatter.publishDate).valueOf()
   hr {
     margin: 2rem auto;
   }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    .container {
+      text-align: center;
+    }
+
+    .post-item h2,
+    .post-item p {
+      text-align: center;
+    }
+  }
 </style>

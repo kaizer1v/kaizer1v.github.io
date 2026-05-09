@@ -23,6 +23,19 @@ const { current = '' } = Astro.props;
     display: block;
     width: 75px;
   }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5em 1em;
+    }
+
+    header > a {
+      margin-bottom: 1em;
+    }
+  }
 </style>
 
 

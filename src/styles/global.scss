@@ -10,8 +10,8 @@
   // --font-family-serif: "Lato", sans-serif;
   // --font-family-sans: Georgia, 'Times New Roman', Times, serif;
   // --font-family-code: 'SF Mono', menlo, inconsolata, monospace;
-  --font-family-mono: 'IBM Plex Mono', monospace;
-
+  // --font-family-mono: 'IBM Plex Mono', monospace;
+  --font-family-main: "Manrope", sans-serif;
   
   --layout-medium-breakpoint: 1020px;
   --layout-large-breakpoint: 1280px;
@@ -25,7 +25,7 @@
 
 body {
   margin: 0;
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-main);
   font-size: 16px;
   line-height: 1.6;
   background-color: var(--background-body);
@@ -217,16 +217,65 @@ input[name='theme-toggle'] {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   body {
-    font-size: 14px;
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 2.5em;
+  }
+
+  h2 {
+    font-size: 2em;
+  }
+
+  h3 {
+    font-size: 1.6em;
   }
 
   p,
   ul,
   ol {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    line-height: 1.6em;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+  }
+
+  .card-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 2.2em;
+  }
+
+  h2 {
+    font-size: 1.8em;
+  }
+
+  p,
+  ul,
+  ol {
+    font-size: 1.15rem;
     margin: 1em 0;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+  }
+
+  .card-text {
+    font-size: 1rem;
   }
 }
 

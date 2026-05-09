@@ -56,6 +56,22 @@ allWork = allWork.sort((a, b) => parseInt(b.frontmatter.id))
     transition: all 0.3s ease;
   }
 
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    .row {
+      justify-content: center;
+    }
+
+    .col {
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      max-width: 100%;
+    }
+  }
+
 </style>
 
 <BaseLayout title={title} description={description} permalink={permalink} current="work">

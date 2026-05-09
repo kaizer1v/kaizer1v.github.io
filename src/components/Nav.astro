@@ -3,7 +3,6 @@ const { current = '' } = Astro.props;
 ---
 
 <style>
-
   nav {
     align-items: center;
     display: flex;
@@ -12,6 +11,11 @@ const { current = '' } = Astro.props;
     font-weight: 700;
     justify-content: flex-end;
     text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
   }
 
   a {
@@ -53,12 +57,86 @@ const { current = '' } = Astro.props;
   .theme-toggle-container {
     width: 75px;
   }
+
+  /* Hamburger menu styles */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-main);
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+  }
+
+  #menu-toggle {
+    display: none;
+  }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    .hamburger {
+      display: flex;
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      height: 100vh;
+      width: 70%;
+      max-width: 300px;
+      background-color: var(--background-body);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: right 0.3s ease;
+      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .nav-links a {
+      margin: 15px 0;
+      font-size: 1.2rem;
+    }
+
+    #menu-toggle:checked ~ .nav-links {
+      right: 0;
+    }
+
+    #menu-toggle:checked ~ .hamburger span:nth-child(1) {
+      transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    #menu-toggle:checked ~ .hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #menu-toggle:checked ~ .hamburger span:nth-child(3) {
+      transform: rotate(45deg) translate(-5px, -6px);
+    }
+  }
 </style>
 
 <nav>
-  <a class={current === "" ? "selected" : ""} href='/'>home</a>
-  <a class={current === "work" ? "selected" : ""} href='/work'>work</a>
-  <a class={current === "play" ? "selected" : ""} href='/play'>play</a>
-  <a class={current === "reflections" ? "selected" : ""} href='/reflections'>reflections</a>
-  <a href='/assets/Resume - Vivek Shrinivasan (Brief Version).pdf'>Resume</a>
+  <input type="checkbox" id="menu-toggle" />
+  <label for="menu-toggle" class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+  <div class="nav-links">
+    <a class={current === "" ? "selected" : ""} href='/'>home</a>
+    <a class={current === "work" ? "selected" : ""} href='/work'>work</a>
+    <a class={current === "play" ? "selected" : ""} href='/play'>play</a>
+    <a class={current === "reflections" ? "selected" : ""} href='/reflections'>reflections</a>
+    <a href='/assets/Resume - Vivek Shrinivasan (Brief Version).pdf'>Resume</a>
+  </div>
 </nav>

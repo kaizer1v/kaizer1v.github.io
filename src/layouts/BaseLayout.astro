@@ -50,4 +50,13 @@ const { title, description, permalink, current } = Astro.props;
     display: flex;
     flex-direction: column;
   }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    main {
+      padding: 1em 1.5em;
+      align-items: center;
+      text-align: center;
+    }
+  }
 </style>
